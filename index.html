@@ -30,6 +30,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -72,88 +75,118 @@
 </head>
 <body>
 
-<!-- ============ NOISE / GRAIN OVERLAY ============ -->
-<div class="grain"></div>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- ============ CURSOR BLOB (desktop only) ============ -->
-<div class="cursor-dot" id="cursorDot"></div>
-
-<!-- ============ NAVBAR ============ -->
-<header class="navbar" id="navbar">
-  <div class="container navbar__inner">
-    <a href="#home" class="logo">
+<!-- ============ NAV ============ -->
+<header class="nav" id="navbar">
+  <div class="container nav__inner">
+    <a href="#home" class="nav__logo">
       <img src="assets/icons/logo-mark.svg" class="logo__box" alt="Rahul Eisen logo">
+      <span>Rahul Eisen</span>
     </a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#testimonials" class="nav-link">Testimonials</a>
-      <a href="#contact" class="nav-link nav-cta">Contact <span class="arrow">↗</span></a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact" class="nav__links-contact">Contact</a>
     </nav>
 
-    <button class="burger" id="burger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <a href="#contact" class="btn btn--dark nav__cta">Let's talk <span class="arrow">↗</span></a>
+
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
     </button>
   </div>
 </header>
 
-<!-- ============ HOME / HERO ============ -->
+<!-- ============ HERO ============ -->
 <section class="hero" id="home">
-  <div class="hero-blobs" aria-hidden="true">
-    <span class="hero-blob hero-blob--1"></span>
-    <span class="hero-blob hero-blob--2"></span>
-  </div>
-  <div class="container hero__grid">
+  <div class="container hero__inner">
 
-    <div class="hero__text">
-      <p class="eyebrow"><span class="badge-dot"></span> Senior UI/UX Designer @ ESDS · Chennai</p>
-      <h1 class="hero__title">
-        Hi, I'm <span class="highlight">Rahul Eisen</span><br>
-        I design — and build — <span class="underline-pop">crazy products</span> that solve real problems.
-      </h1>
-      <p class="hero__sub">
-        A multi-disciplinary <strong>UI/UX Designer</strong> and <strong>Product Designer</strong>
-        based in Chennai, with 6.5+ years designing SaaS, enterprise cloud, healthcare
-        and mobile products — from UX research and wireframing to Figma design
-        systems and pixel-perfect prototypes.
-      </p>
-      <div class="hero__cta">
-        <a href="#work" class="btn btn--primary">See My Work <span class="arrow">→</span></a>
-        <a href="#contact" class="btn btn--ghost">Let's Talk</a>
-      </div>
+    <p class="eyebrow rise" style="--d:0"><span class="eyebrow__dot"></span> Senior UI/UX Designer · ESDS · Chennai</p>
 
-      <div class="hero__stats">
-        <div class="stat-chip stat-chip--coral">
-          <strong>6.5+</strong><span>Years Exp.</span>
-        </div>
-        <div class="stat-chip stat-chip--coral-soft">
-          <strong>5</strong><span>Companies</span>
-        </div>
-        <div class="stat-chip stat-chip--purple-soft">
-          <strong>2022</strong><span>Best Performer</span>
-        </div>
-      </div>
+    <h1 class="hero__title">
+      <span class="rise" style="--d:1">Clear products</span>
+      <em class="rise" style="--d:2">for complicated problems.</em>
+    </h1>
+
+    <p class="hero__sub rise" style="--d:3">
+      I'm Rahul Eisen, a <strong>UI/UX Designer</strong> and <strong>Product Designer</strong>
+      based in Chennai. For 6.5+ years I've designed SaaS, enterprise cloud, healthcare
+      and mobile products — from UX research and wireframing to Figma design systems
+      and pixel-perfect prototypes.
+    </p>
+
+    <div class="hero__cta rise" style="--d:4">
+      <a href="#work" class="btn btn--dark">See my work <span class="arrow">→</span></a>
+      <a href="#contact" class="btn">
+        <span class="btn__disc" aria-hidden="true"></span> Get in touch
+      </a>
     </div>
 
-    <div class="hero__visual">
-      <div class="hero__photo-frame">
-        <img src="assets/images/hero.jpg" alt="Rahul Eisen, Senior UI/UX Designer and Product Designer in Chennai" class="hero__photo">
-        <span class="tag tag--rotate-left">Senior UI/UX</span>
-        <span class="tag tag--rotate-right">6.5+ yrs exp.</span>
+    <!-- rotating seal -->
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs><path id="sealPath" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <text><textPath href="#sealPath" startOffset="0" textLength="270" lengthAdjust="spacing">UI/UX DESIGNER · PRODUCT DESIGNER · CHENNAI · </textPath></text>
+      </svg>
+      <span class="seal__star">✦</span>
+    </div>
+
+    <div class="hero__stage rise" style="--d:5">
+      <svg class="hero__orbits" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M150 110 C 240 330, 420 400, 560 380"/>
+        <path d="M1060 190 C 1010 380, 860 440, 700 420"/>
+      </svg>
+
+      <div class="hero__portrait">
+        <img src="assets/images/hero.jpg" alt="Rahul Eisen, Senior UI/UX Designer and Product Designer in Chennai">
       </div>
-      <img src="assets/vectors/star.svg" class="floaty floaty--star" alt="" aria-hidden="true">
-      <img src="assets/vectors/squiggle.svg" class="floaty floaty--squiggle" alt="" aria-hidden="true">
-      <img src="assets/images/sticker-3.jpg" class="polaroid polaroid--1" alt="Rahul candid portrait">
+
+      <div class="float-card float-card--a">
+        <span class="float-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 9v6M9.5 6v12M14 9v6M18.500 11v2" /></svg>
+        </span>
+        <strong>Complex flows, made obvious.</strong>
+        <p>Research, IA and interaction design.</p>
+      </div>
+
+      <div class="float-card float-card--b">
+        <span class="float-card__stat">6.5<sup>+</sup></span>
+        <strong>Years shipping products.</strong>
+        <p>Cloud, healthcare, streaming, ops.</p>
+      </div>
+
+      <div class="glass-chip glass-chip--1">
+        <span class="glass-chip__icon glass-chip__icon--lime" aria-hidden="true"></span>
+        <div><strong>Design systems</strong><span>Built to scale.</span></div>
+      </div>
+      <div class="glass-chip glass-chip--2">
+        <span class="glass-chip__icon glass-chip__icon--indigo" aria-hidden="true"></span>
+        <div><strong>Prototyping</strong><span>Figma, end to end.</span></div>
+      </div>
+      <div class="glass-chip glass-chip--3">
+        <span class="glass-chip__icon glass-chip__icon--ink" aria-hidden="true"></span>
+        <div><strong>UX research</strong><span>Listen first.</span></div>
+      </div>
+
+      <div class="hero__note hero__note--left">
+        <span class="hero__note-rule"></span>
+        <p>Five teams so far —<br>ESDS, Code Vyasa, TringApps,<br>Gudsho and PVR.</p>
+      </div>
+      <div class="hero__note hero__note--right">
+        <span class="hero__note-star" aria-hidden="true">✦</span>
+        <p><span class="hero__note-rule"></span>Less clutter.<br>More clarity.</p>
+      </div>
     </div>
   </div>
 
-  <div class="marquee">
+  <div class="marquee" aria-hidden="true">
     <div class="marquee__track">
-      <span>UI/UX DESIGN ✦ INTERACTION DESIGN ✦ DESIGN SYSTEMS ✦ UX STRATEGY ✦ MOTION DESIGN ✦ PROTOTYPING ✦ PRODUCT THINKING ✦ </span>
-      <span>UI/UX DESIGN ✦ INTERACTION DESIGN ✦ DESIGN SYSTEMS ✦ UX STRATEGY ✦ MOTION DESIGN ✦ PROTOTYPING ✦ PRODUCT THINKING ✦ </span>
+      <span>UI/UX Design <i>✦</i> Interaction Design <i>✦</i> Design Systems <i>✦</i> UX Strategy <i>✦</i> Motion Design <i>✦</i> Prototyping <i>✦</i> Product Thinking <i>✦</i> </span>
+      <span>UI/UX Design <i>✦</i> Interaction Design <i>✦</i> Design Systems <i>✦</i> UX Strategy <i>✦</i> Motion Design <i>✦</i> Prototyping <i>✦</i> Product Thinking <i>✦</i> </span>
     </div>
   </div>
 </section>
@@ -161,23 +194,24 @@
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about">
   <div class="container">
-    <p class="section-kicker">// About Me</p>
-    <h2 class="section-title">The person behind <span class="highlight-box">the pixels</span></h2>
+    <div class="meta-row">
+      <span>UI/UX Designer</span>
+      <span>Chennai, India</span>
+      <span>2019 — Now</span>
+    </div>
+
+    <h2 class="display display--xl">Meet the <em>designer</em></h2>
 
     <div class="about__grid">
-      <div class="about__photo-wrap">
-        <div class="about__photo-frame">
-          <img src="assets/images/about.jpg" alt="Rahul Eisen — UI/UX Designer and Design Systems Specialist" class="about__photo">
-        </div>
-        <span class="sticker-badge sticker-badge--rotate">
-          ★ 6.5 yrs<br>shipping products
-        </span>
-      </div>
+      <figure class="about__photo">
+        <img src="assets/images/contact.jpg" alt="Rahul Eisen — UI/UX Designer and Design Systems Specialist">
+        <figcaption><span>Rahul Eisen</span><span>Est. 2019</span></figcaption>
+      </figure>
 
-      <div class="about__content">
+      <div class="about__body">
         <p class="about__lead">
           I'm Rahul — a multi-disciplinary Senior UI/UX Designer who loves
-          designing (and building) crazy products that solve real user problems.
+          designing (and building) products that solve real user problems.
         </p>
         <p class="about__text">
           Over 6.5+ years I've designed across enterprise cloud platforms,
@@ -189,15 +223,22 @@
           myself over the right shade of purple.
         </p>
 
-        <ul class="about__facts">
-          <li><span class="fact-icon">🎯</span> Senior UI/UX Designer @ ESDS — Swaraj Cloud (Enlight 360)</li>
-          <li><span class="fact-icon">🛠️</span> Figma, Adobe XD, Illustrator, After Effects</li>
-          <li><span class="fact-icon">🎓</span> B.Sc. Computer Science — Loyola College</li>
-          <li><span class="fact-icon">🏆</span> Best Performer 2022 — TringApps</li>
-        </ul>
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Senior UI/UX Designer @ ESDS — Swaraj Cloud (Enlight 360)</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Adobe XD, Illustrator, After Effects</dd></div>
+          <div><dt>Education</dt><dd>B.Sc. Computer Science — Loyola College</dd></div>
+          <div><dt>Recognition</dt><dd>Best Performer 2022 — TringApps</dd></div>
+        </dl>
 
-        <a href="#contact" class="btn btn--primary">Let's Build Something</a>
+        <a href="#contact" class="btn btn--dark">Let's build something <span class="arrow">→</span></a>
       </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>6.5<sup>+</sup></strong><span>Years of experience</span></div>
+      <div class="stat"><strong>5</strong><span>Companies</span></div>
+      <div class="stat"><strong>4</strong><span>Case studies below</span></div>
+      <div class="stat"><strong>2022</strong><span>Best Performer</span></div>
     </div>
 
     <div class="toolkit">
@@ -218,6 +259,14 @@
         </div>
       </div>
       <div class="toolkit__group">
+        <h4>Services</h4>
+        <div class="chip-row">
+          <span>UX Audit</span><span>Website UI Design</span><span>Mobile App UI Design</span>
+          <span>Web Application Design</span><span>Dashboard UI</span><span>Design Consultation</span>
+          <span>Product Discovery</span><span>UX Optimization</span><span>Accessibility Design</span>
+        </div>
+      </div>
+      <div class="toolkit__group">
         <h4>Education</h4>
         <div class="chip-row"><span>B.Sc. Computer Science — Loyola College</span></div>
       </div>
@@ -227,186 +276,180 @@
           <span>HCI &amp; User Experience</span><span>Interaction Design Foundation</span>
         </div>
       </div>
-      <div class="toolkit__group">
-        <h4>Services</h4>
-        <div class="chip-row">
-          <span>UX Audit</span><span>Website UI Design</span><span>Mobile App UI Design</span>
-          <span>Web Application Design</span><span>Dashboard UI</span><span>Design Consultation</span>
-          <span>Product Discovery</span><span>UX Optimization</span><span>Accessibility Design</span>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
 <section class="experience" id="experience">
-  <div class="container">
-    <p class="section-kicker">// Experience</p>
-    <h2 class="section-title">Where I've <span class="highlight-box">left my mark</span></h2>
+  <div class="container experience__layout">
 
-    <div class="experience__layout">
-      <div class="experience__photo">
+    <div class="experience__aside">
+      <p class="kicker">02 — Experience</p>
+      <h2 class="display">Where I've <em>left a mark</em></h2>
+      <figure class="experience__photo">
         <img src="assets/images/experience.jpg" alt="Rahul Eisen, Product Designer with 6.5+ years of UX Design experience">
-        <span class="tag tag--rotate-left">On the job</span>
-      </div>
-
-      <div class="timeline">
-
-        <div class="timeline__item">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card timeline__card--coral">
-            <span class="timeline__date">Jul 2025 — Present</span>
-            <h3>Senior UI/UX Designer</h3>
-            <p class="timeline__company">ESDS</p>
-            <ul>
-              <li>Led end-to-end UI/UX for Swaraj Cloud (Enlight 360) across multiple cloud product modules.</li>
-              <li>Redesigned complex workflows into intuitive, scalable user journeys.</li>
-              <li>Owned features from discovery and user flows to hi-fi UI, prototyping, and developer handoff.</li>
-              <li>Built reusable components and enforced consistency through the design system.</li>
-              <li>Mentored designers and partnered closely with PMs, engineering, and QA.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline__item">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card timeline__card--coral-soft">
-            <span class="timeline__date">Jul 2024 — Oct 2024</span>
-            <h3>UI/UX Designer</h3>
-            <p class="timeline__company">CODE VYASA</p>
-            <ul>
-              <li>Led end-to-end UI/UX for Presidio's hospital-management platform.</li>
-              <li>Simplified complex clinical workflows into clear, efficient interfaces.</li>
-              <li>Designed around healthcare professionals' daily tasks and clarity.</li>
-              <li>Partnered with developers for accurate, high-fidelity handoff.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline__item">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card timeline__card--purple-soft">
-            <span class="timeline__date">May 2020 — May 2024</span>
-            <h3>User Experience Designer</h3>
-            <p class="timeline__company">TringApps</p>
-            <ul>
-              <li>Designed intuitive experiences across domains for international clients.</li>
-              <li>Delivered research, wireframing, interaction design, and prototyping end-to-end.</li>
-              <li>Collaborated cross-functionally to align design with business goals.</li>
-              <li>Awarded Best Performer (2022) for design quality and impact.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline__item">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card timeline__card--purple">
-            <span class="timeline__date">Sep 2019 — May 2020</span>
-            <h3>Product Designer</h3>
-            <p class="timeline__company">Gudsho</p>
-            <ul>
-              <li>Designed the UI for a pioneering South-Indian OTT app — first of its kind.</li>
-              <li>Shaped a modern, engaging viewing experience from the ground up.</li>
-              <li>Worked closely with developers and marketing on product and GTM alignment.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline__item">
-          <div class="timeline__dot"></div>
-          <div class="timeline__card timeline__card--coral">
-            <span class="timeline__date">Jun 2019 — Aug 2019</span>
-            <h3>UI/UX Design Intern</h3>
-            <p class="timeline__company">PVR</p>
-            <ul>
-              <li>Designed an operations dashboard surfacing daily KPIs for the ops team.</li>
-              <li>Enabled food-inventory tracking across theatres in Chennai.</li>
-              <li>Translated operational needs into a clear, data-focused interface.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
+      </figure>
     </div>
+
+    <ol class="xp">
+      <li class="xp__row">
+        <span class="xp__when">Jul 2025 — Present</span>
+        <div class="xp__main">
+          <h3>Senior UI/UX Designer</h3>
+          <p class="xp__co">ESDS</p>
+          <ul>
+            <li>Led end-to-end UI/UX for Swaraj Cloud (Enlight 360) across multiple cloud product modules.</li>
+            <li>Redesigned complex workflows into intuitive, scalable user journeys.</li>
+            <li>Owned features from discovery and user flows to hi-fi UI, prototyping, and developer handoff.</li>
+            <li>Built reusable components and enforced consistency through the design system.</li>
+            <li>Mentored designers and partnered closely with PMs, engineering, and QA.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="xp__row">
+        <span class="xp__when">Jul 2024 — Oct 2024</span>
+        <div class="xp__main">
+          <h3>UI/UX Designer</h3>
+          <p class="xp__co">CODE VYASA</p>
+          <ul>
+            <li>Led end-to-end UI/UX for Presidio's hospital-management platform.</li>
+            <li>Simplified complex clinical workflows into clear, efficient interfaces.</li>
+            <li>Designed around healthcare professionals' daily tasks and clarity.</li>
+            <li>Partnered with developers for accurate, high-fidelity handoff.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="xp__row">
+        <span class="xp__when">May 2020 — May 2024</span>
+        <div class="xp__main">
+          <h3>User Experience Designer</h3>
+          <p class="xp__co">TringApps</p>
+          <ul>
+            <li>Designed intuitive experiences across domains for international clients.</li>
+            <li>Delivered research, wireframing, interaction design, and prototyping end-to-end.</li>
+            <li>Collaborated cross-functionally to align design with business goals.</li>
+            <li>Awarded Best Performer (2022) for design quality and impact.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="xp__row">
+        <span class="xp__when">Sep 2019 — May 2020</span>
+        <div class="xp__main">
+          <h3>Product Designer</h3>
+          <p class="xp__co">Gudsho</p>
+          <ul>
+            <li>Designed the UI for a pioneering South-Indian OTT app — first of its kind.</li>
+            <li>Shaped a modern, engaging viewing experience from the ground up.</li>
+            <li>Worked closely with developers and marketing on product and GTM alignment.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="xp__row">
+        <span class="xp__when">Jun 2019 — Aug 2019</span>
+        <div class="xp__main">
+          <h3>UI/UX Design Intern</h3>
+          <p class="xp__co">PVR</p>
+          <ul>
+            <li>Designed an operations dashboard surfacing daily KPIs for the ops team.</li>
+            <li>Enabled food-inventory tracking across theatres in Chennai.</li>
+            <li>Translated operational needs into a clear, data-focused interface.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ============ WORK ============ -->
 <section class="work" id="work">
-  <div class="container">
-    <p class="section-kicker">// Selected Work</p>
-    <h2 class="section-title">Things I've <span class="highlight-box">built</span></h2>
-    <p class="section-note">Four end-to-end case studies — click through for the full
-      process, screens and outcomes.</p>
-
-    <div class="work__grid">
-
-      <article class="work-card work-card--coral">
-        <div class="work-card__thumb">
-          <img src="assets/case-studies/discovgov/thumb.png" alt="Discovgov job platform UI/UX design case study by Rahul Eisen">
+  <div class="work__panel">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="kicker">03 — Selected work</p>
+          <h2 class="display">Things I've <em>built</em></h2>
         </div>
-        <div class="work-card__body">
-          <h3>Discovgov</h3>
-          <p>Helping people discover public-sector careers — and the truth about
-            working there. A career-discovery platform paired with a workplace
-            transparency layer.</p>
-          <div class="work-card__tags">
-            <span>Job Platform</span><span>UX Research</span><span>Design Systems</span>
+        <p class="section-head__note">Four end-to-end case studies — click through for the full
+          process, screens and outcomes.</p>
+      </div>
+
+      <div class="work__grid">
+
+        <article class="work-card">
+          <a href="case-studies/discovgov.html" class="work-card__thumb">
+            <img src="assets/case-studies/discovgov/thumb.png" alt="Discovgov job platform UI/UX design case study by Rahul Eisen">
+          </a>
+          <div class="work-card__body">
+            <span class="work-card__index">01</span>
+            <h3>Discovgov</h3>
+            <p>Helping people discover public-sector careers — and the truth about
+              working there. A career-discovery platform paired with a workplace
+              transparency layer.</p>
+            <div class="work-card__tags">
+              <span>Job Platform</span><span>UX Research</span><span>Design Systems</span>
+            </div>
+            <a href="case-studies/discovgov.html" class="work-card__link">View case study <span class="arrow">↗</span></a>
           </div>
-        </div>
-        <a href="case-studies/discovgov.html" class="work-card__link">View Case Study <span class="arrow">↗</span></a>
-      </article>
+        </article>
 
-      <article class="work-card work-card--coral-soft">
-        <div class="work-card__thumb">
-          <img src="assets/case-studies/pagergpt/thumb.png" alt="PagerGPT SaaS dashboard UX design case study by Rahul Eisen">
-        </div>
-        <div class="work-card__body">
-          <h3>PagerGPT</h3>
-          <p>A no-code AI chatbot platform that actually resolves support —
-            trained on your own docs, deployed across web, Slack and Teams.</p>
-          <div class="work-card__tags">
-            <span>AI / SaaS</span><span>Chatbot</span><span>Dashboard</span>
+        <article class="work-card">
+          <a href="case-studies/pagergpt.html" class="work-card__thumb">
+            <img src="assets/case-studies/pagergpt/thumb.png" alt="PagerGPT SaaS dashboard UX design case study by Rahul Eisen">
+          </a>
+          <div class="work-card__body">
+            <span class="work-card__index">02</span>
+            <h3>PagerGPT</h3>
+            <p>A no-code AI chatbot platform that actually resolves support —
+              trained on your own docs, deployed across web, Slack and Teams.</p>
+            <div class="work-card__tags">
+              <span>AI / SaaS</span><span>Chatbot</span><span>Dashboard</span>
+            </div>
+            <a href="case-studies/pagergpt.html" class="work-card__link">View case study <span class="arrow">↗</span></a>
           </div>
-        </div>
-        <a href="case-studies/pagergpt.html" class="work-card__link">View Case Study <span class="arrow">↗</span></a>
-      </article>
+        </article>
 
-      <article class="work-card work-card--purple-soft">
-        <div class="work-card__thumb">
-          <img src="assets/case-studies/plantd/thumb.png" alt="plantd climate app mobile UI design case study by Rahul Eisen">
-        </div>
-        <div class="work-card__body">
-          <h3>plantd</h3>
-          <p>Making climate action feel like a game you want to keep playing —
-            grow a virtual forest, offset real emissions, earn real rewards.</p>
-          <div class="work-card__tags">
-            <span>Climate Tech</span><span>Mobile App</span><span>Gamification</span>
+        <article class="work-card">
+          <a href="case-studies/plantd.html" class="work-card__thumb">
+            <img src="assets/case-studies/plantd/thumb.png" alt="plantd climate app mobile UI design case study by Rahul Eisen">
+          </a>
+          <div class="work-card__body">
+            <span class="work-card__index">03</span>
+            <h3>plantd</h3>
+            <p>Making climate action feel like a game you want to keep playing —
+              grow a virtual forest, offset real emissions, earn real rewards.</p>
+            <div class="work-card__tags">
+              <span>Climate Tech</span><span>Mobile App</span><span>Gamification</span>
+            </div>
+            <a href="case-studies/plantd.html" class="work-card__link">View case study <span class="arrow">↗</span></a>
           </div>
-        </div>
-        <a href="case-studies/plantd.html" class="work-card__link">View Case Study <span class="arrow">↗</span></a>
-      </article>
+        </article>
 
-      <article class="work-card work-card--purple">
-        <div class="work-card__thumb">
-          <img src="assets/case-studies/halo/thumb.png" alt="HALO wearable health app UI design case study by Rahul Eisen">
-        </div>
-        <div class="work-card__body">
-          <h3>HALO</h3>
-          <p>A ring that watches over your health — and your back. Sleep, heart
-            rate and cycle tracking, plus one-touch personal safety.</p>
-          <div class="work-card__tags">
-            <span>Wearable</span><span>Health</span><span>Safety</span>
+        <article class="work-card">
+          <a href="case-studies/halo.html" class="work-card__thumb">
+            <img src="assets/case-studies/halo/thumb.png" alt="HALO wearable health app UI design case study by Rahul Eisen">
+          </a>
+          <div class="work-card__body">
+            <span class="work-card__index">04</span>
+            <h3>HALO</h3>
+            <p>A ring that watches over your health — and your back. Sleep, heart
+              rate and cycle tracking, plus one-touch personal safety.</p>
+            <div class="work-card__tags">
+              <span>Wearable</span><span>Health</span><span>Safety</span>
+            </div>
+            <a href="case-studies/halo.html" class="work-card__link">View case study <span class="arrow">↗</span></a>
           </div>
-        </div>
-        <a href="case-studies/halo.html" class="work-card__link">View Case Study <span class="arrow">↗</span></a>
-      </article>
+        </article>
 
-    </div>
+      </div>
 
-    <div class="work__cta">
-      <a href="https://drive.google.com/drive/folders/1dDIPI51dEfPS0W_bf0ynpw8yrWtQ4QqO?usp=drive_link" target="_blank" rel="noopener" class="btn btn--primary">More Work on Drive <span class="arrow">↗</span></a>
+      <div class="work__cta">
+        <a href="https://drive.google.com/drive/folders/1dDIPI51dEfPS0W_bf0ynpw8yrWtQ4QqO?usp=drive_link" target="_blank" rel="noopener" class="btn btn--glow">More work on Drive <span class="arrow">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -414,52 +457,41 @@
 <!-- ============ TESTIMONIALS ============ -->
 <section class="testimonials" id="testimonials">
   <div class="container">
-    <p class="section-kicker">// Testimonials</p>
-    <h2 class="section-title">Kind words from <span class="highlight-box">clients</span></h2>
-    <p class="section-note">Placeholder quotes below — swap in real client or manager feedback.</p>
-
-    <div class="testi-track-wrap">
-      <button class="testi-nav testi-nav--prev" id="testiPrev" aria-label="Previous testimonial">←</button>
-
-      <div class="testi-track" id="testiTrack">
-        <div class="testi-card testi-card--coral">
-          <p class="testi-quote">"Rahul completely transformed how our dashboard felt.
-            Bold, clear, and our users noticed immediately."</p>
-          <div class="testi-person">
-            <span class="testi-avatar">AK</span>
-            <div>
-              <strong>Aditi Kapoor</strong>
-              <span>Product Manager, Placeholder Co.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testi-card testi-card--coral-soft">
-          <p class="testi-quote">"One of the rare designers who thinks in systems
-            AND details. Shipped our design system in weeks, not months."</p>
-          <div class="testi-person">
-            <span class="testi-avatar">SR</span>
-            <div>
-              <strong>Sameer Rao</strong>
-              <span>CTO, Placeholder Startup</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="testi-card testi-card--purple-soft">
-          <p class="testi-quote">"Working with Rahul felt effortless — clear
-            communication, sharp taste, and fast turnarounds."</p>
-          <div class="testi-person">
-            <span class="testi-avatar">NP</span>
-            <div>
-              <strong>Neha Patil</strong>
-              <span>Founder, Placeholder Inc.</span>
-            </div>
-          </div>
-        </div>
+    <div class="section-head section-head--split">
+      <div>
+        <p class="kicker">04 — Testimonials</p>
+        <h2 class="display">Kind words from <em>clients</em></h2>
       </div>
+      <p class="section-head__note">Placeholder quotes below — swap in real client or manager feedback.</p>
+    </div>
 
-      <button class="testi-nav testi-nav--next" id="testiNext" aria-label="Next testimonial">→</button>
+    <div class="testi-grid">
+      <figure class="testi-card">
+        <blockquote>Rahul completely transformed how our dashboard felt.
+          Bold, clear, and our users noticed immediately.</blockquote>
+        <figcaption>
+          <span class="testi-avatar">AK</span>
+          <div><strong>Aditi Kapoor</strong><span>Product Manager, Placeholder Co.</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="testi-card">
+        <blockquote>One of the rare designers who thinks in systems
+          and details. Shipped our design system in weeks, not months.</blockquote>
+        <figcaption>
+          <span class="testi-avatar">SR</span>
+          <div><strong>Sameer Rao</strong><span>CTO, Placeholder Startup</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="testi-card">
+        <blockquote>Working with Rahul felt effortless — clear
+          communication, sharp taste, and fast turnarounds.</blockquote>
+        <figcaption>
+          <span class="testi-avatar">NP</span>
+          <div><strong>Neha Patil</strong><span>Founder, Placeholder Inc.</span></div>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -469,42 +501,49 @@
   <div class="container contact__grid">
 
     <div class="contact__text">
-      <p class="section-kicker section-kicker--light">// Contact</p>
-      <h2 class="section-title section-title--light">Let's make something <span class="highlight-box highlight-box--dark">worth shipping</span></h2>
-      <p class="contact__sub">Have a project in mind, or just want to say hi?
-        My inbox is always open.</p>
+      <p class="kicker">05 — Contact</p>
+      <h2 class="display">Let's make something <em>worth shipping.</em></h2>
 
-      <div class="contact__links">
-        <a href="mailto:rahul077eisen@gmail.com" class="contact-link">
-          <img src="assets/icons/mail.svg" alt="" class="contact-link__icon"> rahul077eisen@gmail.com
-        </a>
-        <a href="tel:+916382639784" class="contact-link">
-          <img src="assets/icons/phone.svg" alt="" class="contact-link__icon"> +91 63826 39784
-        </a>
+      <div class="contact__intro">
+        <span class="contact__avatar"><img src="assets/images/sticker-3.jpg" alt="Contact Rahul Eisen — UI/UX Designer in Chennai"></span>
+        <p>Have a project in mind, or just want to say hi?
+          My inbox is always open.</p>
       </div>
 
-      <div class="contact__socials">
-        <a href="https://www.linkedin.com/in/rahuleisen/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a>
-        <a href="https://drive.google.com/drive/folders/1dDIPI51dEfPS0W_bf0ynpw8yrWtQ4QqO?usp=drive_link" target="_blank" rel="noopener" class="social-btn" aria-label="Work on Drive"><img src="assets/icons/drive.svg" alt=""></a>
-      </div>
-
-      <img src="assets/images/contact.jpg" alt="Contact Rahul Eisen — UI/UX Designer in Chennai" class="contact__photo">
+      <ul class="contact__links">
+        <li><a href="mailto:rahul077eisen@gmail.com">
+          <span class="contact__label">Email</span>
+          <span class="contact__value">rahul077eisen@gmail.com</span>
+          <span class="arrow">↗</span></a></li>
+        <li><a href="tel:+916382639784">
+          <span class="contact__label">Phone</span>
+          <span class="contact__value">+91 63826 39784</span>
+          <span class="arrow">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/rahuleisen/" target="_blank" rel="noopener">
+          <span class="contact__label">LinkedIn</span>
+          <span class="contact__value">in/rahuleisen</span>
+          <span class="arrow">↗</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1dDIPI51dEfPS0W_bf0ynpw8yrWtQ4QqO?usp=drive_link" target="_blank" rel="noopener">
+          <span class="contact__label">Drive</span>
+          <span class="contact__value">More work samples</span>
+          <span class="arrow">↗</span></a></li>
+      </ul>
     </div>
 
     <form class="contact__form" id="contactForm">
       <label class="form-field">
-        <span>Your Name</span>
+        <span>Your name</span>
         <input type="text" name="name" placeholder="Jane Doe" required>
       </label>
       <label class="form-field">
-        <span>Your Email</span>
+        <span>Your email</span>
         <input type="email" name="email" placeholder="jane@email.com" required>
       </label>
       <label class="form-field">
         <span>Message</span>
-        <textarea name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+        <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
       </label>
-      <button type="submit" class="btn btn--primary btn--block">Send Message <span class="arrow">→</span></button>
+      <button type="submit" class="btn btn--dark btn--block">Send message <span class="arrow">→</span></button>
       <p class="form-note" id="formNote"></p>
     </form>
 
@@ -513,10 +552,13 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="container footer__inner">
-    <img src="assets/icons/logo-mark.svg" class="logo__box logo__box--sm" alt="Rahul Eisen logo">
-    <p>&copy; <span id="year"></span> Rahul Eisen — UI/UX Designer &amp; Product Designer, Chennai, India.</p>
-    <a href="#home" class="back-to-top">Back to top ↑</a>
+  <div class="container">
+    <p class="footer__name" aria-hidden="true">Rahul Eisen</p>
+    <div class="footer__inner">
+      <img src="assets/icons/logo-mark.svg" class="logo__box logo__box--sm" alt="Rahul Eisen logo">
+      <p>&copy; <span id="year"></span> Rahul Eisen — UI/UX Designer &amp; Product Designer, Chennai, India.</p>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
